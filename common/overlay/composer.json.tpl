@@ -62,10 +62,12 @@
         "phpstan": "phpstan analyse --memory-limit=1G",
         "rector": "rector process",
         "rector-check": "rector process --dry-run",
+        "twigcs": "[ ! -x vendor/bin/twigcs ] || twigcs . --exclude '#^(vendor|var|node_modules)/#' --severity warning",
         "test": "phpunit",
         "qa": [
             "@cs-check",
             "@rector-check",
+            "@twigcs",
             "@phpstan",
             "@test"
         ]

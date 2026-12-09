@@ -42,13 +42,14 @@ bundle is exercised through its test kernel, which the suite builds for you.
 composer qa
 ```
 
-That is the whole contract, and it runs the four checks in the order the CI runs
+That is the whole contract, and it runs the five checks in the order the CI runs
 them:
 
 | Step | What it is | Fix it with |
 | --- | --- | --- |
 | `cs-check` | php-cs-fixer, `--dry-run --diff` | `composer cs` |
 | `rector-check` | Rector, `--dry-run` | `composer rector` |
+| `twigcs` | twigcs, the Twig coding standard — when the bundle has templates (the `twig` brick installs it; without it, the step passes) | by hand: it has no fixer. A variable it calls unused may be read by a parent, an included template or a consumer's override: keep it with `{# twigcs use-var name #}` and say who reads it |
 | `phpstan` | PHPStan at **`level: max`** | by hand — a baseline entry is a last resort, not a shortcut |
 | `test` | PHPUnit | by hand |
 

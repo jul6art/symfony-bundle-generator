@@ -1,2 +1,3 @@
 symfony/twig-bundle
 twig/twig
+friendsoftwig/twigcs                # the official Twig standard on the templates: composer twigcs, in composer qa and the CI

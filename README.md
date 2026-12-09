@@ -65,7 +65,7 @@ console      commands — and a reminder that a scheduled one takes a lock
 form         form types, type extensions, transformers
 orm          Doctrine entities, listeners, repositories, plus the SQLite harness
 security     voters, actor resolution, headers — enables the test firewall
-twig         extensions, functions, a form theme
+twig         extensions, functions, a form theme — and twigcs on the templates
 ```
 
 They are **cumulative, not exclusive**: a form bundle wants `form` *and* `twig`, an API bundle
@@ -82,7 +82,7 @@ where it would force the package on every consumer for a feature most will not u
 ```
 api-bundle/
 ├── .github/
-│   ├── workflows/ci.yml         tests × {highest, lowest}, phpstan, cs + rector
+│   ├── workflows/ci.yml         tests × {highest, lowest}, phpstan, cs + rector + twigcs
 │   ├── CONTRIBUTING.md          the quality gate, the rules below, the Flex trap
 │   ├── SECURITY.md              private reporting; the scope is yours to narrow
 │   ├── CODE_OF_CONDUCT.md       Contributor Covenant 2.1
